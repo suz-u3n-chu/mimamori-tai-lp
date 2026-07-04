@@ -3,8 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>メール見守りtAI | メール確認と返信下書きをAIに任せる</title>
-  <meta name="description" content="メール見守りtAIは、未読メール確認、要返信メールの抽出、返信下書き作成、今日・明日の予定報告を毎日サポートするメール自動化AIです。">
+  <title>メール見守りtAI | メール確認と返信下書きを毎日AIに。買い切り25万円</title>
+  <meta name="description" content="朝夕2回、AIがGmailを確認して要返信メールを抽出し、丁寧な返信下書きまで作成。自動送信は一切なし。買い切り25万円・月額サービス料なしで、返信漏れのない毎日を。">
+  <meta name="theme-color" content="#ffe07a">
+  <link rel="canonical" href="https://mimamori-tai.gritch.net/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="メール見守りtAI | メール確認と返信下書きを、毎日AIに。">
+  <meta property="og:description" content="AIがGmailを朝夕チェックし、要返信メールの抽出と返信下書きの作成まで。自動送信なし・買い切り25万円。">
+  <meta property="og:url" content="https://mimamori-tai.gritch.net/">
+  <meta property="og:image" content="https://mimamori-tai.gritch.net/assets/hero.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@300;500;700&display=swap" rel="stylesheet">
@@ -182,9 +191,13 @@
 
     .menu-icon {
       display: none;
-      width: 34px;
-      height: 26px;
+      width: 44px;
+      height: 40px;
+      padding: 7px 5px;
       flex: 0 0 auto;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
     }
 
     .menu-icon span {
@@ -192,6 +205,53 @@
       height: 4px;
       margin-bottom: 7px;
       background: var(--black);
+      transition: transform 180ms ease, opacity 180ms ease;
+    }
+
+    .menu-icon span:last-child {
+      margin-bottom: 0;
+    }
+
+    body.menu-open .menu-icon span:nth-child(1) {
+      transform: translateY(11px) rotate(45deg);
+    }
+
+    body.menu-open .menu-icon span:nth-child(2) {
+      opacity: 0;
+    }
+
+    body.menu-open .menu-icon span:nth-child(3) {
+      transform: translateY(-11px) rotate(-45deg);
+    }
+
+    .menu-panel {
+      display: none;
+      border-top: 3px solid var(--black);
+      background: var(--paper);
+    }
+
+    body.menu-open .menu-panel {
+      display: block;
+    }
+
+    .menu-panel nav {
+      display: grid;
+      padding: 10px 0 18px;
+    }
+
+    .menu-panel a {
+      padding: 13px 6px;
+      border-bottom: 2px solid rgba(17, 17, 17, 0.1);
+      font-weight: 900;
+      font-size: 0.98rem;
+    }
+
+    .menu-panel a.menu-cta {
+      margin-top: 14px;
+      border: 3px solid var(--black);
+      background: var(--black);
+      color: var(--white);
+      text-align: center;
     }
 
     .hero {
@@ -225,7 +285,7 @@
     }
 
     .hero h1 {
-      margin: 0 0 28px;
+      margin: 0 0 24px;
       font-size: clamp(1.9rem, 3.8vw, 3.6rem);
       font-weight: 900;
       line-height: 1.08;
@@ -257,8 +317,8 @@
     }
 
     .lead {
-      max-width: 480px;
-      margin: 0 0 28px;
+      max-width: 500px;
+      margin: 0 0 22px;
       color: var(--ink);
       font-size: 1.05rem;
       font-weight: 700;
@@ -268,12 +328,50 @@
       background: linear-gradient(transparent 58%, var(--yellow-soft) 58%);
     }
 
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 26px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .hero-chips li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border: 2.5px solid var(--black);
+      background: var(--white);
+      font-size: 0.82rem;
+      font-weight: 900;
+      line-height: 1.4;
+    }
+
+    .hero-chips li::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      flex: 0 0 auto;
+      border-radius: 999px;
+      border: 2px solid var(--black);
+      background: var(--yellow);
+    }
+
     .hero-actions,
     .cta-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
       align-items: center;
+    }
+
+    .cta-assure {
+      margin: 14px 0 0;
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 700;
     }
 
     .button {
@@ -308,6 +406,19 @@
     .button-secondary:hover {
       transform: translate(-3px, -3px);
       box-shadow: 7px 7px 0 var(--black);
+    }
+
+    .button small {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      opacity: 0.8;
+    }
+
+    .button-stack {
+      flex-direction: column;
+      gap: 2px;
+      padding: 8px 24px;
     }
 
     .hero-visual {
@@ -403,6 +514,14 @@
       font-weight: 900;
       letter-spacing: 0.04em;
       text-wrap: balance;
+    }
+
+    .section-lede {
+      max-width: 680px;
+      margin: 18px auto 0;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.98rem;
     }
 
     .title-line-small {
@@ -506,6 +625,18 @@
       box-shadow: 8px 8px 0 var(--yellow);
     }
 
+    .problem-closer {
+      margin: 44px 0 0;
+      text-align: center;
+      font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+      font-weight: 900;
+    }
+
+    .problem-closer .yellow-underline {
+      background: linear-gradient(transparent 62%, var(--yellow) 62%);
+      padding: 0 4px;
+    }
+
     .num {
       display: inline-flex;
       align-items: center;
@@ -556,15 +687,15 @@
 
     .phone-illo {
       position: relative;
-      min-height: 520px;
+      min-height: 560px;
       display: grid;
       place-items: center;
     }
 
     .phone {
       position: relative;
-      width: min(300px, 78vw);
-      height: 520px;
+      width: min(320px, 82vw);
+      height: 560px;
       border: 5px solid var(--black);
       border-radius: 42px;
       background: var(--white);
@@ -587,62 +718,77 @@
 
     .phone-screen {
       position: absolute;
-      inset: 38px 18px 22px;
+      inset: 38px 16px 20px;
       border: 3px solid var(--black);
       background: var(--paper);
-      padding: 22px 18px;
+      padding: 16px 13px;
+      overflow: hidden;
     }
 
     .phone-title {
-      margin: 0 0 18px;
+      margin: 0 0 12px;
       font-weight: 900;
+      font-size: 0.86rem;
       line-height: 1.3;
     }
 
-    .mail-row {
-      height: 56px;
-      margin-bottom: 12px;
-      border: 3px solid var(--black);
+    .chat-bubble {
+      margin-bottom: 10px;
+      padding: 11px 12px;
+      border: 2.5px solid var(--black);
       background: var(--white);
-      display: grid;
-      grid-template-columns: 36px 1fr;
-      gap: 10px;
-      align-items: center;
-      padding: 0 12px;
+      border-radius: 0 12px 12px 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.65;
     }
 
-    .mail-row i {
-      width: 28px;
-      height: 22px;
-      border: 3px solid var(--black);
+    .chat-bubble p {
+      margin: 0;
+    }
+
+    .chat-bubble .chat-strong {
+      font-weight: 900;
+    }
+
+    .chat-bubble ul {
+      margin: 4px 0;
+      padding-left: 14px;
+      list-style: none;
+    }
+
+    .chat-bubble ul li {
       position: relative;
-      display: block;
-      background: var(--yellow);
+      color: var(--ink);
     }
 
-    .mail-row i::after {
+    .chat-bubble ul li::before {
       content: "";
       position: absolute;
-      inset: 0;
-      background: linear-gradient(145deg, transparent 45%, var(--black) 47% 53%, transparent 55%);
-      opacity: 0.45;
+      left: -13px;
+      top: 0.55em;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--yellow);
+      border: 1.5px solid var(--black);
     }
 
-    .bar {
+    .chat-bubble.me {
+      margin-left: 34px;
+      border-radius: 12px 0 12px 12px;
+      background: var(--yellow-soft);
+      font-weight: 900;
+    }
+
+    .chat-divider {
       display: block;
-      height: 8px;
-      margin: 6px 0;
-      background: var(--black);
-    }
-
-    .bar.short {
-      width: 62%;
-      opacity: 0.35;
-    }
-
-    .bar.long {
-      width: 90%;
-      opacity: 0.18;
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 0.64rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-align: center;
     }
 
     .features {
@@ -899,6 +1045,162 @@
         linear-gradient(135deg, transparent 43%, var(--black) 44% 56%, transparent 57%) 5px 5px / 12px 12px no-repeat;
     }
 
+    .value {
+      background: var(--white);
+      border-top: 3px solid var(--black);
+    }
+
+    .time-math {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 20px;
+    }
+
+    .time-box {
+      padding: 26px 20px;
+      border: 3px solid var(--black);
+      background: var(--paper);
+      text-align: center;
+    }
+
+    .time-box.result {
+      background: var(--black);
+      color: var(--white);
+      box-shadow: 8px 8px 0 var(--yellow);
+    }
+
+    .time-box small {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+    }
+
+    .time-box .big {
+      display: block;
+      font-family: "Oswald", "Noto Sans JP", sans-serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .time-box.result .big {
+      color: var(--yellow);
+    }
+
+    .time-box .unit {
+      font-size: 0.6em;
+      font-weight: 900;
+    }
+
+    .time-op {
+      align-self: center;
+      font-family: "Oswald", sans-serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--black);
+    }
+
+    .time-note {
+      margin: 0 0 64px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .compare-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 30px 26px;
+      border: 3px solid var(--black);
+      background: var(--paper);
+    }
+
+    .compare-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.12rem;
+      font-weight: 900;
+      line-height: 1.5;
+    }
+
+    .compare-cost {
+      margin: 0 0 14px;
+      font-family: "Oswald", "Noto Sans JP", sans-serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .compare-cost small {
+      font-size: 0.7rem;
+      font-weight: 900;
+      font-family: "Noto Sans JP", sans-serif;
+      color: var(--muted);
+    }
+
+    .compare-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .compare-card.win {
+      background: var(--white);
+      border-width: 4px;
+      box-shadow: 10px 10px 0 var(--yellow);
+    }
+
+    .compare-card.win p {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .compare-badge {
+      position: absolute;
+      top: -16px;
+      left: 18px;
+      padding: 2px 12px;
+      background: var(--black);
+      color: var(--yellow);
+      font-family: "Oswald", sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .compare-note {
+      margin: 26px 0 0;
+      text-align: center;
+      font-weight: 900;
+      font-size: clamp(1rem, 2vw, 1.3rem);
+    }
+
+    .compare-note .yellow-underline {
+      background: linear-gradient(transparent 62%, var(--yellow) 62%);
+      padding: 0 4px;
+    }
+
+    .compare-disclaimer {
+      margin: 12px 0 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
     .safety {
       background: var(--white);
     }
@@ -1003,7 +1305,7 @@
       z-index: 1;
       display: inline-grid;
       gap: 8px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .price-main small {
@@ -1033,13 +1335,37 @@
       font-weight: 900;
     }
 
+    .price-tags {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .price-tags li {
+      padding: 4px 12px;
+      border: 2.5px solid var(--black);
+      background: var(--yellow-soft);
+      font-size: 0.8rem;
+      font-weight: 900;
+    }
+
     .price-note {
       position: relative;
       z-index: 1;
-      margin: 0;
+      margin: 0 0 24px;
       color: var(--ink);
       font-weight: 900;
       line-height: 1.75;
+    }
+
+    .price-cta {
+      position: relative;
+      z-index: 1;
     }
 
     .price-includes {
@@ -1081,6 +1407,164 @@
       color: var(--white);
       font-weight: 800;
       line-height: 1.75;
+    }
+
+    .steps {
+      background: var(--paper);
+    }
+
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .step-card {
+      position: relative;
+      padding: 34px 26px 30px;
+      border: 3px solid var(--black);
+      background: var(--white);
+      box-shadow: 8px 8px 0 var(--yellow);
+    }
+
+    .step-card::after {
+      content: "";
+      position: absolute;
+      right: -26px;
+      top: 50%;
+      width: 22px;
+      height: 22px;
+      transform: translateY(-50%) rotate(45deg);
+      border-top: 4px solid var(--black);
+      border-right: 4px solid var(--black);
+    }
+
+    .step-card:last-child::after {
+      display: none;
+    }
+
+    .step-label {
+      display: inline-flex;
+      margin-bottom: 16px;
+      padding: 3px 12px;
+      background: var(--black);
+      color: var(--yellow);
+      font-family: "Oswald", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .step-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      line-height: 1.5;
+    }
+
+    .step-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      font-weight: 500;
+    }
+
+    .step-you {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 4px 12px;
+      border: 2px dashed #d9a900;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: var(--black);
+    }
+
+    .faq {
+      background: var(--white);
+    }
+
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .faq-item {
+      border: 3px solid var(--black);
+      background: var(--paper);
+    }
+
+    .faq-item summary {
+      display: grid;
+      grid-template-columns: 40px 1fr 30px;
+      gap: 14px;
+      align-items: center;
+      padding: 18px 20px;
+      cursor: pointer;
+      list-style: none;
+      font-weight: 900;
+      font-size: 1.02rem;
+      line-height: 1.55;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-q {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      background: var(--black);
+      color: var(--yellow);
+      font-family: "Oswald", sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .faq-toggle {
+      position: relative;
+      width: 22px;
+      height: 22px;
+      justify-self: end;
+    }
+
+    .faq-toggle::before,
+    .faq-toggle::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      background: var(--black);
+    }
+
+    .faq-toggle::before {
+      width: 22px;
+      height: 4px;
+    }
+
+    .faq-toggle::after {
+      width: 4px;
+      height: 22px;
+      transition: transform 180ms ease;
+    }
+
+    .faq-item[open] .faq-toggle::after {
+      transform: rotate(90deg) scaleY(0);
+    }
+
+    .faq-a {
+      padding: 0 20px 20px 74px;
+      color: var(--ink);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .faq-a p {
+      margin: 0;
     }
 
     .cta {
@@ -1155,6 +1639,18 @@
       font-weight: 700;
     }
 
+    .cta-mail {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .cta-mail a {
+      font-weight: 900;
+      border-bottom: 3px solid var(--yellow);
+    }
+
     .cta .button-primary {
       border-color: var(--black);
       box-shadow: 8px 8px 0 var(--yellow);
@@ -1166,8 +1662,13 @@
       border-color: var(--black);
     }
 
+    .cta-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
     .footer {
-      padding: 30px 0;
+      padding: 30px 0 30px;
       background: var(--white);
       border-top: 3px solid var(--black);
     }
@@ -1180,6 +1681,66 @@
       color: var(--muted);
       font-size: 0.88rem;
       font-weight: 700;
+    }
+
+    .sticky-cta {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      display: none;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: var(--black);
+      transform: translateY(110%);
+      transition: transform 240ms ease;
+    }
+
+    .sticky-cta.show {
+      transform: translateY(0);
+    }
+
+    .sticky-cta a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      border: 3px solid var(--black);
+      background: var(--yellow);
+      color: var(--black);
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    .sticky-cta small {
+      font-size: 0.72rem;
+      font-weight: 900;
+      opacity: 0.75;
+    }
+
+    /* スクロール時のふわっと表示 */
+    body.js .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 600ms ease, transform 600ms ease;
+    }
+
+    body.js .reveal.on {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      body.js .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
     }
 
     /* デスクトップ微調整: 枠の下端揃え・改行位置 */
@@ -1229,13 +1790,13 @@
           linear-gradient(120deg, var(--paper) 0%, var(--paper) 56%, var(--yellow) 56.2%, var(--yellow) 100%);
       }
 
-        .hero-grid,
-        .concept-grid,
-        .about-grid,
-        .price-grid,
-        .cta-inner {
-          grid-template-columns: 1fr;
-        }
+      .hero-grid,
+      .concept-grid,
+      .about-grid,
+      .price-grid,
+      .cta-inner {
+        grid-template-columns: 1fr;
+      }
 
       .hero-frame {
         transform: none;
@@ -1246,6 +1807,38 @@
       .safety-grid,
       .target-grid {
         grid-template-columns: repeat(2, 1fr);
+      }
+
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .compare-card.win {
+        order: -1;
+        margin-top: 14px;
+      }
+
+      .time-math {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .time-op {
+        justify-self: center;
+        font-size: 1.8rem;
+        line-height: 1;
+      }
+
+      .step-grid {
+        grid-template-columns: 1fr;
+        gap: 34px;
+      }
+
+      .step-card::after {
+        right: 50%;
+        top: auto;
+        bottom: -28px;
+        transform: translateX(50%) rotate(135deg);
       }
     }
 
@@ -1510,11 +2103,29 @@
       }
 
       .phone-illo {
-        min-height: 450px;
+        min-height: 500px;
       }
 
       .phone {
-        height: 450px;
+        height: 500px;
+      }
+
+      .faq-item summary {
+        grid-template-columns: 32px 1fr 24px;
+        gap: 10px;
+        padding: 15px 14px;
+        font-size: 0.92rem;
+      }
+
+      .faq-q {
+        width: 32px;
+        height: 32px;
+        font-size: 1.05rem;
+      }
+
+      .faq-a {
+        padding: 0 16px 18px 56px;
+        font-size: 0.88rem;
       }
 
       .cta::before {
@@ -1523,9 +2134,17 @@
         clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%);
       }
 
+      .footer {
+        padding-bottom: 96px;
+      }
+
       .footer-inner {
         align-items: flex-start;
         flex-direction: column;
+      }
+
+      .sticky-cta {
+        display: block;
       }
     }
   </style>
@@ -1541,11 +2160,23 @@
         <a href="#concept">CONCEPT</a>
         <a href="#about">ABOUT</a>
         <a href="#flow">FLOW</a>
-        <a href="#safety">SAFETY</a>
+        <a href="#value">VALUE</a>
         <a href="#price">PRICE</a>
+        <a href="#faq">FAQ</a>
       </nav>
-      <a class="start-button" href="#contact">相談してみる</a>
-      <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      <a class="start-button" href="mailto:suz.u3n.chu@gmail.com?subject=%E3%80%90%E7%84%A1%E6%96%99%E7%9B%B8%E8%AB%87%E3%80%91%E3%83%A1%E3%83%BC%E3%83%AB%E8%A6%8B%E5%AE%88%E3%82%8AtAI%20%E5%B0%8E%E5%85%A5%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6&amp;body=%E3%83%A1%E3%83%BC%E3%83%AB%E8%A6%8B%E5%AE%88%E3%82%8AtAI%E3%81%AELP%E3%82%92%E8%A6%8B%E3%81%A6%E3%81%94%E9%80%A3%E7%B5%A1%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%0A%0A%E2%96%A0%E3%81%8A%E5%90%8D%E5%89%8D%EF%BC%9A%0A%E2%96%A0%E4%BC%9A%E7%A4%BE%E5%90%8D%EF%BC%88%E4%BB%BB%E6%84%8F%EF%BC%89%EF%BC%9A%0A%E2%96%A0%E3%81%8A%E4%BD%BF%E3%81%84%E3%81%AE%E3%83%A1%E3%83%BC%E3%83%AB%EF%BC%9AGmail%20%EF%BC%8F%20%E3%81%9D%E3%81%AE%E4%BB%96%EF%BC%88%E3%80%80%EF%BC%89%0A%E2%96%A0%E3%81%84%E3%81%BE%E5%9B%B0%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E3%81%93%E3%81%A8%E3%83%BB%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8%EF%BC%9A%0A%0A">無料相談する</a>
+      <button class="menu-icon" type="button" aria-label="メニューを開閉" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+    </div>
+    <div class="menu-panel" id="mobile-menu">
+      <nav class="container" aria-label="モバイルナビゲーション">
+        <a href="#concept">CONCEPT｜考え方</a>
+        <a href="#about">ABOUT｜できること</a>
+        <a href="#flow">FLOW｜1日の流れ</a>
+        <a href="#value">VALUE｜費用対効果</a>
+        <a href="#price">PRICE｜料金</a>
+        <a href="#faq">FAQ｜よくある質問</a>
+        <a class="menu-cta" href="mailto:suz.u3n.chu@gmail.com?subject=%E3%80%90%E7%84%A1%E6%96%99%E7%9B%B8%E8%AB%87%E3%80%91%E3%83%A1%E3%83%BC%E3%83%AB%E8%A6%8B%E5%AE%88%E3%82%8AtAI%20%E5%B0%8E%E5%85%A5%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6&amp;body=%E3%83%A1%E3%83%BC%E3%83%AB%E8%A6%8B%E5%AE%88%E3%82%8AtAI%E3%81%AELP%E3%82%92%E8%A6%8B%E3%81%A6%E3%81%94%E9%80%A3%E7%B5%A1%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%0A%0A%E2%96%A0%E3%81%8A%E5%90%8D%E5%89%8D%EF%BC%9A%0A%E2%96%A0%E4%BC%9A%E7%A4%BE%E5%90%8D%EF%BC%88%E4%BB%BB%E6%84%8F%EF%BC%89%EF%BC%9A%0A%E2%96%A0%E3%81%8A%E4%BD%BF%E3%81%84%E3%81%AE%E3%83%A1%E3%83%BC%E3%83%AB%EF%BC%9AGmail%20%EF%BC%8F%20%E3%81%9D%E3%81%AE%E4%BB%96%EF%BC%88%E3%80%80%EF%BC%89%0A%E2%96%A0%E3%81%84%E3%81%BE%E5%9B%B0%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E3%81%93%E3%81%A8%E3%83%BB%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8%EF%BC%9A%0A%0A">無料相談する（メール1通・1分）</a>
+      </nav>
     </div>
   </header>
 
@@ -1560,17 +2191,23 @@
             <span class="hero-line">毎日<span class="yellow-mark">AI</span>に。</span>
           </h1>
           <p class="lead">
-            未読メールを確認し、返信が必要なものだけ下書きに。
-            <strong>送信はあなたが確認してから</strong>だから、安心してメール対応を自動化できます。
+            朝と夕方の1日2回、AIがGmailを確認。返信が必要なメールだけを見つけて、丁寧な下書きまで用意します。
+            <strong>送信はあなたが確認してから</strong>。だから安心して任せられます。
           </p>
+          <ul class="hero-chips" aria-label="メール見守りtAIの安心ポイント">
+            <li>自動送信は一切なし</li>
+            <li>買い切り25万円・月額サービス料なし</li>
+            <li>設定・構築はおまかせ</li>
+          </ul>
           <div class="hero-actions">
-            <a class="button button-primary" href="#contact">導入について相談する</a>
-            <a class="button button-secondary" href="#about">できることを見る</a>
+            <a class="button button-primary button-stack" href="mailto:suz.u3n.chu@gmail.com?subject=%E3%80%90%E7%84%A1%E6%96%99%E7%9B%B8%E8%AB%87%E3%80%91%E3%83%A1%E3%83%BC%E3%83%AB%E8%A6%8B%E5%AE%88%E3%82%8AtAI%20%E5%B0%8E%E5%85%A5%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6&amp;body=%E3%83%A1%E3%83%BC%E3%83%AB%E8%A6%8B%E5%AE%88%E3%82%8AtAI%E3%81%AELP%E3%82%92%E8%A6%8B%E3%81%A6%E3%81%94%E9%80%A3%E7%B5%A1%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%0A%0A%E2%96%A0%E3%81%8A%E5%90%8D%E5%89%8D%EF%BC%9A%0A%E2%96%A0%E4%BC%9A%E7%A4%BE%E5%90%8D%EF%BC%88%E4%BB%BB%E6%84%8F%EF%BC%89%EF%BC%9A%0A%E2%96%A0%E3%81%8A%E4%BD%BF%E3%81%84%E3%81%AE%E3%83%A1%E3%83%BC%E3%83%AB%EF%BC%9AGmail%20%EF%BC%8F%20%E3%81%9D%E3%81%AE%E4%BB%96%EF%BC%88%E3%80%80%EF%BC%89%0A%E2%96%A0%E3%81%84%E3%81%BE%E5%9B%B0%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E3%81%93%E3%81%A8%E3%83%BB%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8%EF%BC%9A%0A%0A">無料相談する<small>メール1通・1分で完了</small></a>
+            <a class="button button-secondary" href="#price">料金を見る</a>
           </div>
+          <p class="cta-assure">相談は無料。ヒアリングだけで終わってもOK。無理な売り込みはしません。</p>
         </div>
         <div class="hero-visual">
           <div class="hero-frame">
-            <img src="assets/hero.png" alt="メール確認、返信下書き、予定報告を行うAIの画面イメージ">
+            <img src="assets/hero.png" alt="メール確認、返信下書き、予定報告を行うAIの画面イメージ" fetchpriority="high">
           </div>
           <aside class="floating-note" aria-label="メール見守りtAIの主な価値">
             <p>メール見守りtAI が毎日チェック</p>
@@ -1585,18 +2222,53 @@
       </div>
     </section>
 
+    <section class="problem" id="problem">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="en-title">WORRIES</span>
+          <h2>こんなメールの悩み、ありませんか？</h2>
+          <div class="title-line-small"></div>
+        </div>
+        <div class="problem-grid">
+          <article class="problem-card reveal">
+            <span class="num">01</span>
+            <h3>返信漏れが怖い</h3>
+            <p>大事な問い合わせや確認依頼が、通知や広告メールに埋もれてしまう。気づいたときには数日経っている。</p>
+          </article>
+          <article class="problem-card reveal">
+            <span class="num">02</span>
+            <h3>確認に時間がかかる</h3>
+            <p>未読を全部開いて、返すべきかどうか判断するだけで朝の集中できる時間が削られていく。</p>
+          </article>
+          <article class="problem-card reveal">
+            <span class="num">03</span>
+            <h3>日程調整が面倒</h3>
+            <p>メールを見ながらカレンダーも確認するため、予定確認が行ったり来たり。1通の返信に何分もかかる。</p>
+          </article>
+          <article class="problem-card reveal">
+            <span class="num">04</span>
+            <h3>下書きが後回し</h3>
+            <p>返す内容は分かっていても、丁寧な文章に整えるところで手が止まり、夜まで持ち越してしまう。</p>
+          </article>
+        </div>
+        <p class="problem-closer reveal">
+          その「メールを見張る仕事」、<span class="yellow-underline">まるごとAIに任せられます。</span>
+        </p>
+      </div>
+    </section>
+
     <section class="concept" id="concept">
       <div class="container">
-        <div class="section-title">
+        <div class="section-title reveal">
           <span class="en-title">CONCEPT</span>
           <h2>メール対応を、少しだけ先回り。</h2>
           <div class="title-line-small"></div>
         </div>
         <div class="concept-grid">
-          <div class="line-illo" aria-hidden="true">
+          <div class="line-illo reveal" aria-hidden="true">
             <div class="illustration-card"></div>
           </div>
-          <div class="concept-copy">
+          <div class="concept-copy reveal">
             <h3>本当は、<br>返すべきメールだけ<br>見たい。</h3>
             <p>
               メールボックスには、問い合わせ、日程調整、確認依頼、通知、広告が全部まとめて届きます。
@@ -1606,52 +2278,23 @@
               メール見守りtAIは、毎日メールを見守り、返信が必要そうなものを見つけて、
               丁寧な返信文を下書きに入れます。あなたは内容を確認して、必要なら直して、送るだけ。
             </p>
+            <p>
+              「メールに追われる側」から「報告を受ける側」へ。それがこのサービスの役割です。
+            </p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="problem" id="problem">
-      <div class="container">
-        <div class="section-title">
-          <span class="en-title">WORRIES</span>
-          <h2>こんなメールの悩み、ありませんか？</h2>
-          <div class="title-line-small"></div>
-        </div>
-        <div class="problem-grid">
-          <article class="problem-card">
-            <span class="num">01</span>
-            <h3>返信漏れが怖い</h3>
-            <p>大事な問い合わせや確認依頼が、通知や広告メールに埋もれてしまう。</p>
-          </article>
-          <article class="problem-card">
-            <span class="num">02</span>
-            <h3>確認に時間がかかる</h3>
-            <p>未読を全部開いて、返すべきかどうか判断するだけで朝の時間が削られる。</p>
-          </article>
-          <article class="problem-card">
-            <span class="num">03</span>
-            <h3>日程調整が面倒</h3>
-            <p>メールを見ながらカレンダーも確認するため、予定確認が行ったり来たりになる。</p>
-          </article>
-          <article class="problem-card">
-            <span class="num">04</span>
-            <h3>下書きが後回し</h3>
-            <p>返す内容は分かっていても、丁寧な文章に整えるところで止まってしまう。</p>
-          </article>
         </div>
       </div>
     </section>
 
     <section class="about" id="about">
       <div class="container">
-        <div class="section-title">
+        <div class="section-title reveal">
           <span class="en-title">ABOUT</span>
           <h2>メール見守りtAIがやること</h2>
           <div class="title-line-small"></div>
         </div>
         <div class="about-grid">
-          <div class="about-copy">
+          <div class="about-copy reveal">
             <h3>メールを見て、<br>必要な返事の準備まで。</h3>
             <p>
               Gmailの未読メールを確認し、質問・依頼・日程調整・確認事項など、
@@ -1661,15 +2304,30 @@
               返信が必要なものには、丁寧なビジネス文面の下書きを作成。
               さらにGoogleカレンダーから今日・明日の予定もまとめて、チャットで報告します。
             </p>
+            <p>
+              あなたに毎日届くのは、右のようなレポート1通。
+              受信箱を開けて未読の山と向き合う代わりに、要点だけを受け取れます。
+            </p>
           </div>
-          <div class="phone-illo" aria-hidden="true">
-            <div class="phone">
+          <div class="phone-illo reveal">
+            <div class="phone" role="img" aria-label="毎日届く見守りレポートのイメージ。未読12件を確認、要返信3件の下書き作成済み、今日の予定つき">
               <div class="phone-screen">
-                <p class="phone-title">今日の見守りレポート</p>
-                <div class="mail-row"><i></i><span><b class="bar"></b><b class="bar short"></b></span></div>
-                <div class="mail-row"><i></i><span><b class="bar"></b><b class="bar long"></b></span></div>
-                <div class="mail-row"><i></i><span><b class="bar"></b><b class="bar short"></b></span></div>
-                <div class="mail-row"><i></i><span><b class="bar"></b><b class="bar long"></b></span></div>
+                <span class="chat-divider">TODAY 7:30</span>
+                <p class="phone-title">☀️ 朝の見守りレポート</p>
+                <div class="chat-bubble">
+                  <p class="chat-strong">おはようございます。今朝の見守り結果です。</p>
+                  <p>📩 未読 12件 を確認しました</p>
+                  <p>✍️ 要返信 3件 → 下書き作成済み</p>
+                  <ul>
+                    <li>アオイ商事様｜お見積のご確認</li>
+                    <li>田中様｜打ち合わせ日程のご相談</li>
+                    <li>佐藤様｜資料送付のお願い</li>
+                  </ul>
+                  <p>📅 今日の予定：10:00 定例MTG／15:00 商談</p>
+                </div>
+                <div class="chat-bubble me">
+                  <p>下書きを確認して送信。今朝のメール対応、5分で完了 ✅</p>
+                </div>
               </div>
             </div>
           </div>
@@ -1679,48 +2337,48 @@
 
     <section class="features">
       <div class="container">
-        <div class="section-title">
+        <div class="section-title reveal">
           <span class="en-title">SUPPORT</span>
           <h2>毎日のメール対応を、ここまでサポート。</h2>
           <div class="title-line-small"></div>
         </div>
         <div class="feature-grid">
-          <article class="feature-card">
+          <article class="feature-card reveal">
             <span class="feature-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4V6Z" stroke="currentColor" stroke-width="2.5"/><path d="m5 7 7 6 7-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
             </span>
             <h3>未読メールを毎日チェック</h3>
             <p>朝と夕方にメールを確認し、見るべきメールを整理します。</p>
           </article>
-          <article class="feature-card">
+          <article class="feature-card reveal">
             <span class="feature-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none"><path d="M6 4h9l3 3v13H6V4Z" stroke="currentColor" stroke-width="2.5"/><path d="M9 13h6M9 17h4M15 4v4h3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
             </span>
             <h3>返信が必要なものだけ下書き</h3>
             <p>質問や依頼があるメールに、丁寧な返信文を用意します。</p>
           </article>
-          <article class="feature-card">
+          <article class="feature-card reveal">
             <span class="feature-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none"><path d="M5 5h14v15H5V5Z" stroke="currentColor" stroke-width="2.5"/><path d="M8 3v4M16 3v4M5 10h14M8 14h3M8 17h5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
             </span>
             <h3>今日・明日の予定も報告</h3>
             <p>カレンダー予定とメール対応をまとめて確認できます。</p>
           </article>
-          <article class="feature-card">
+          <article class="feature-card reveal">
             <span class="feature-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none"><path d="M5 8h14v12H5V8Z" stroke="currentColor" stroke-width="2.5"/><path d="M8 8V6a4 4 0 0 1 8 0v2" stroke="currentColor" stroke-width="2.5"/><path d="m9 14 2 2 4-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
             <h3>下書きの重複を防止</h3>
             <p>作成済みラベルと同じスレッドの確認で、二重下書きを防ぎます。</p>
           </article>
-          <article class="feature-card">
+          <article class="feature-card reveal">
             <span class="feature-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16v10H7l-3 3V6Z" stroke="currentColor" stroke-width="2.5"/><path d="M8 10h8M8 13h5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
             </span>
             <h3>チャットでまとめて報告</h3>
             <p>未読件数、要返信件数、予定を読みやすくまとめます。</p>
           </article>
-          <article class="feature-card">
+          <article class="feature-card reveal">
             <span class="feature-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z" stroke="currentColor" stroke-width="2.5"/><path d="m8.5 12 2.2 2.2 4.8-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
@@ -1733,13 +2391,13 @@
 
     <section class="flow" id="flow">
       <div class="container">
-        <div class="section-title">
+        <div class="section-title reveal">
           <span class="en-title">FLOW</span>
           <h2>1日の流れ</h2>
           <div class="title-line-small"></div>
         </div>
         <div class="flow-grid">
-          <article class="flow-card">
+          <article class="flow-card reveal">
             <header>
               <div class="flow-head-title">
                 <span class="flow-head-icon" aria-hidden="true">
@@ -1783,7 +2441,7 @@
               </li>
             </ol>
           </article>
-          <article class="flow-card">
+          <article class="flow-card reveal">
             <header>
               <div class="flow-head-title">
                 <span class="flow-head-icon" aria-hidden="true">
@@ -1831,30 +2489,80 @@
       </div>
     </section>
 
+    <section class="value" id="value">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="en-title">VALUE</span>
+          <h2>25万円は、高いのか。</h2>
+          <p class="section-lede">メール確認に1日30分かかっているなら、その時間はこうなります。</p>
+          <div class="title-line-small"></div>
+        </div>
+        <div class="time-math reveal" aria-label="メール確認時間の試算">
+          <div class="time-box">
+            <small>メール確認</small>
+            <span class="big">30<span class="unit">分/日</span></span>
+          </div>
+          <span class="time-op" aria-hidden="true">×</span>
+          <div class="time-box">
+            <small>営業日</small>
+            <span class="big">240<span class="unit">日/年</span></span>
+          </div>
+          <span class="time-op" aria-hidden="true">=</span>
+          <div class="time-box result">
+            <small>年間</small>
+            <span class="big">120<span class="unit">時間</span></span>
+          </div>
+        </div>
+        <p class="time-note">※ 1日30分・年間240営業日で計算した一例です。</p>
+        <div class="compare-grid">
+          <article class="compare-card reveal">
+            <h3>事務スタッフを採用する</h3>
+            <p class="compare-cost">月20万円〜 <small>+ 採用・教育コスト（目安）</small></p>
+            <p>メール以外の仕事も頼めるが、採用・教育・マネジメントの手間がかかる。毎月の固定費として続く。</p>
+          </article>
+          <article class="compare-card reveal">
+            <h3>オンライン秘書・月額ツール</h3>
+            <p class="compare-cost">月数万円 <small>× 使い続ける限りずっと（目安）</small></p>
+            <p>始めやすいが、支払いは半永久的に続く。年間にすると数十万円規模になることも。</p>
+          </article>
+          <article class="compare-card win reveal">
+            <span class="compare-badge">MIMAMORI tAI</span>
+            <h3>メール見守りtAI</h3>
+            <p class="compare-cost">導入25万円のみ <small>買い切り・月額サービス料なし</small></p>
+            <p>一度導入すれば、朝夕の見守りが毎日続く。2年使えば月あたり約1万円、3年なら約7,000円の計算です。</p>
+          </article>
+        </div>
+        <p class="compare-note reveal">
+          毎日30分が浮くなら、<span class="yellow-underline">数カ月で元が取れる投資</span>です。
+        </p>
+        <p class="compare-disclaimer">※ 人件費・外注費はあくまで一般的な目安です。</p>
+      </div>
+    </section>
+
     <section class="safety" id="safety">
       <div class="container">
-        <div class="section-title">
+        <div class="section-title reveal">
           <span class="en-title">SAFETY</span>
           <h2>安心して使うための設計</h2>
           <div class="title-line-small"></div>
         </div>
         <div class="safety-grid">
-          <article class="safety-card">
+          <article class="safety-card reveal">
             <strong>NO SEND</strong>
             <h3>自動送信なし</h3>
             <p>送信はあなたが確認してから。AIが勝手に顧客へ返信することはありません。</p>
           </article>
-          <article class="safety-card">
+          <article class="safety-card reveal">
             <strong>DRAFT</strong>
             <h3>下書きだけ作成</h3>
             <p>Gmailの下書きに保存するので、文章の調整や削除ができます。</p>
           </article>
-          <article class="safety-card">
+          <article class="safety-card reveal">
             <strong>GUARD</strong>
             <h3>重複下書き防止</h3>
             <p>下書き済みラベルと同一スレッド確認で、同じメールへの二重作成を防ぎます。</p>
           </article>
-          <article class="safety-card">
+          <article class="safety-card reveal">
             <strong>SCOPE</strong>
             <h3>対象アカウントを明確化</h3>
             <p>どのメールを見るか、どこへ報告するかを決めてから運用します。</p>
@@ -1865,28 +2573,28 @@
 
     <section class="target">
       <div class="container">
-        <div class="section-title">
+        <div class="section-title reveal">
           <span class="en-title">FOR YOU</span>
           <h2>こんな人に向いています</h2>
           <div class="title-line-small"></div>
         </div>
         <div class="target-grid">
-          <article class="target-card">
+          <article class="target-card reveal">
             <strong>OWNER</strong>
             <h3>経営者</h3>
             <p>商談、採用、問い合わせのメールを毎日取りこぼしたくない人へ。</p>
           </article>
-          <article class="target-card">
+          <article class="target-card reveal">
             <strong>SOLO</strong>
             <h3>個人事業主</h3>
             <p>ひとりで営業、制作、顧客対応を回していて、返信が後回しになりがちな人へ。</p>
           </article>
-          <article class="target-card">
+          <article class="target-card reveal">
             <strong>TEAM</strong>
             <h3>少人数チーム</h3>
             <p>専任の事務担当を置く前に、メール確認の負担を減らしたいチームへ。</p>
           </article>
-          <article class="target-card">
+          <article class="target-card reveal">
             <strong>SALES</strong>
             <h3>営業担当</h3>
             <p>日程調整、見積確認、返信文の作成をもっと速くしたい人へ。</p>
@@ -1897,7 +2605,7 @@
 
     <section class="price" id="price">
       <div class="container price-grid">
-        <div class="price-ticket">
+        <div class="price-ticket reveal">
           <span class="price-kicker">BUY OUT</span>
           <h2>
             <span class="heading-line">メール見守り隊は、</span><br>
@@ -1905,19 +2613,28 @@
             <span class="heading-line">導入できます。</span>
           </h2>
           <div class="price-main" aria-label="買い切り価格25万円">
-            <small>一律導入費</small>
+            <small>一律導入費（税込・追加見積なしの明朗会計）</small>
             <div class="price-amount"><strong>25</strong><span>万円</span></div>
           </div>
+          <ul class="price-tags">
+            <li>月額サービス料なし</li>
+            <li>初期設定・構築込み</li>
+            <li>動作確認まで対応</li>
+          </ul>
           <p class="price-note">
             Gmail 1アカウントから、朝夕のメール確認・返信下書き・予定報告を始めるための導入プランです。
           </p>
+          <div class="price-cta">
+            <a class="button button-primary button-stack" href="mailto:suz.u3n.chu@gmail.com?subject=%E3%80%90%E7%84%A1%E6%96%99%E7%9B%B8%E8%AB%87%E3%80%91%E3%83%A1%E3%83%BC%E3%83%AB%E8%A6%8B%E5%AE%88%E3%82%8AtAI%20%E5%B0%8E%E5%85%A5%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6&amp;body=%E3%83%A1%E3%83%BC%E3%83%AB%E8%A6%8B%E5%AE%88%E3%82%8AtAI%E3%81%AELP%E3%82%92%E8%A6%8B%E3%81%A6%E3%81%94%E9%80%A3%E7%B5%A1%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%0A%0A%E2%96%A0%E3%81%8A%E5%90%8D%E5%89%8D%EF%BC%9A%0A%E2%96%A0%E4%BC%9A%E7%A4%BE%E5%90%8D%EF%BC%88%E4%BB%BB%E6%84%8F%EF%BC%89%EF%BC%9A%0A%E2%96%A0%E3%81%8A%E4%BD%BF%E3%81%84%E3%81%AE%E3%83%A1%E3%83%BC%E3%83%AB%EF%BC%9AGmail%20%EF%BC%8F%20%E3%81%9D%E3%81%AE%E4%BB%96%EF%BC%88%E3%80%80%EF%BC%89%0A%E2%96%A0%E3%81%84%E3%81%BE%E5%9B%B0%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E3%81%93%E3%81%A8%E3%83%BB%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8%EF%BC%9A%0A%0A">導入について無料相談する<small>質問だけでも歓迎です</small></a>
+          </div>
         </div>
-        <div>
+        <div class="reveal">
           <ul class="price-includes">
             <li><b>01</b><span>Gmailの未読・新着メールを朝夕チェック</span></li>
             <li><b>02</b><span>返信が必要そうなメールを抽出</span></li>
             <li><b>03</b><span>丁寧な返信下書きをGmailに作成</span></li>
             <li><b>04</b><span>Googleカレンダーから今日・明日の予定を報告</span></li>
+            <li><b>05</b><span>要件ヒアリング・初期設定・動作確認・使い方説明</span></li>
           </ul>
           <p class="price-side-note">
             自動送信はしません。AIが作るのは下書きまで。追加改修、複数アカウント対応、継続保守は必要に応じて別途相談です。
@@ -1926,9 +2643,84 @@
       </div>
     </section>
 
+    <section class="steps" id="steps">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="en-title">STEPS</span>
+          <h2>導入は、メール1通から。</h2>
+          <p class="section-lede">難しい作業はありません。あなたがやるのは、最初の相談メールと日々の「確認して送信」だけ。</p>
+          <div class="title-line-small"></div>
+        </div>
+        <div class="step-grid">
+          <article class="step-card reveal">
+            <span class="step-label">STEP 01</span>
+            <h3>無料相談</h3>
+            <p>下のボタンからメールを1通。現在のメール運用と困りごとを伺い、何をどこまで自動化できるかを一緒に整理します。</p>
+            <span class="step-you">あなたの作業：メール1通（約1分）</span>
+          </article>
+          <article class="step-card reveal">
+            <span class="step-label">STEP 02</span>
+            <h3>設定・構築</h3>
+            <p>対象のGmailアカウント、報告先チャット、下書きの文体・署名を決めて、こちらで構築します。</p>
+            <span class="step-you">あなたの作業：要望を伝えるだけ</span>
+          </article>
+          <article class="step-card reveal">
+            <span class="step-label">STEP 03</span>
+            <h3>見守り開始</h3>
+            <p>朝夕の見守りがスタート。動作確認と文面のチューニングまで行い、日々のレポートが届き始めます。</p>
+            <span class="step-you">あなたの作業：確認して送信するだけ</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="en-title">FAQ</span>
+          <h2>よくある質問</h2>
+          <div class="title-line-small"></div>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item reveal">
+            <summary><span class="faq-q">Q</span>勝手にメールを送信してしまいませんか？<span class="faq-toggle" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p>送信しません。AIが作るのはGmailの「下書き」までで、送信ボタンを押すのは必ずあなたです。内容の修正も削除も自由にできます。</p></div>
+          </details>
+          <details class="faq-item reveal">
+            <summary><span class="faq-q">Q</span>月額費用はかかりますか？<span class="faq-toggle" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p>導入費25万円の買い切りで、月額のサービス利用料はありません。要件ヒアリング・初期設定・動作確認まで導入費に含まれます。追加改修・複数アカウント対応・継続保守をご希望の場合のみ、別途お見積りします。</p></div>
+          </details>
+          <details class="faq-item reveal">
+            <summary><span class="faq-q">Q</span>ITに詳しくなくても使えますか？<span class="faq-toggle" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p>使えます。設定・構築はすべてこちらで行い、あなたが日々使うのは普段どおりのGmailと、レポートが届くチャットだけです。</p></div>
+          </details>
+          <details class="faq-item reveal">
+            <summary><span class="faq-q">Q</span>Gmail以外のメールでも使えますか？<span class="faq-toggle" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p>現在はGmailとGoogleカレンダーを対象にしています。その他のメールサービスをお使いの場合も、まずは無料相談でお聞かせください。</p></div>
+          </details>
+          <details class="faq-item reveal">
+            <summary><span class="faq-q">Q</span>セキュリティが心配です。<span class="faq-toggle" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p>どのアカウントのメールを見るか、どこに報告するかを事前に決めてから運用します。下書きはあなたのGmail内に保存され、自動送信は行いません。気になる点は導入前にすべてご説明します。</p></div>
+          </details>
+          <details class="faq-item reveal">
+            <summary><span class="faq-q">Q</span>下書きの文体や署名は調整できますか？<span class="faq-toggle" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p>調整できます。敬語の度合い、定型の言い回し、署名などをヒアリング時に伺い、あなたらしい文面になるよう設定します。運用開始後の微調整にも対応します。</p></div>
+          </details>
+          <details class="faq-item reveal">
+            <summary><span class="faq-q">Q</span>導入までどのくらいかかりますか？<span class="faq-toggle" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p>ご要件により異なりますが、内容はシンプルな導入です。無料相談で現状を伺ったうえで、具体的なスケジュールをご案内します。</p></div>
+          </details>
+          <details class="faq-item reveal">
+            <summary><span class="faq-q">Q</span>相談したら、必ず契約しないといけませんか？<span class="faq-toggle" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p>いいえ。現状のメール運用の整理だけで終わっても構いません。合わないと判断した場合は、こちらから率直にお伝えします。無理な売り込みはしません。</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <section class="cta" id="contact">
       <div class="container cta-inner">
-        <div>
+        <div class="reveal">
           <h2>
             <span class="heading-line">メール対応を、</span><br>
             <span class="heading-line-group">
@@ -1937,12 +2729,15 @@
           </h2>
           <p>
             まずは、今のメール対応でどこを自動化できるかを一緒に整理します。
-            返信漏れを減らし、下書き作成の手間を軽くするところから始めましょう。
+            下のボタンを押すと、質問テンプレート入りのメールが開きます。空欄を埋めて送るだけ。1分で終わります。
+          </p>
+          <p class="cta-mail">
+            メーラーが開かない場合は <a href="mailto:suz.u3n.chu@gmail.com">suz.u3n.chu@gmail.com</a> まで直接どうぞ。
           </p>
         </div>
-        <div class="cta-actions">
-          <a class="button button-primary" href="#contact">メール対応を自動化したい</a>
-          <a class="button button-secondary" href="#top">上へ戻る</a>
+        <div class="cta-actions reveal">
+          <a class="button button-primary button-stack" href="mailto:suz.u3n.chu@gmail.com?subject=%E3%80%90%E7%84%A1%E6%96%99%E7%9B%B8%E8%AB%87%E3%80%91%E3%83%A1%E3%83%BC%E3%83%AB%E8%A6%8B%E5%AE%88%E3%82%8AtAI%20%E5%B0%8E%E5%85%A5%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6&amp;body=%E3%83%A1%E3%83%BC%E3%83%AB%E8%A6%8B%E5%AE%88%E3%82%8AtAI%E3%81%AELP%E3%82%92%E8%A6%8B%E3%81%A6%E3%81%94%E9%80%A3%E7%B5%A1%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%0A%0A%E2%96%A0%E3%81%8A%E5%90%8D%E5%89%8D%EF%BC%9A%0A%E2%96%A0%E4%BC%9A%E7%A4%BE%E5%90%8D%EF%BC%88%E4%BB%BB%E6%84%8F%EF%BC%89%EF%BC%9A%0A%E2%96%A0%E3%81%8A%E4%BD%BF%E3%81%84%E3%81%AE%E3%83%A1%E3%83%BC%E3%83%AB%EF%BC%9AGmail%20%EF%BC%8F%20%E3%81%9D%E3%81%AE%E4%BB%96%EF%BC%88%E3%80%80%EF%BC%89%0A%E2%96%A0%E3%81%84%E3%81%BE%E5%9B%B0%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E3%81%93%E3%81%A8%E3%83%BB%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8%EF%BC%9A%0A%0A">無料相談メールを送る<small>テンプレート付き・約1分</small></a>
+          <a class="button button-secondary" href="#price">料金をもう一度見る</a>
         </div>
       </div>
     </section>
@@ -1954,5 +2749,118 @@
       <span>メール確認と返信下書きを、毎日AIに。</span>
     </div>
   </footer>
+
+  <div class="sticky-cta" id="sticky-cta">
+    <a href="mailto:suz.u3n.chu@gmail.com?subject=%E3%80%90%E7%84%A1%E6%96%99%E7%9B%B8%E8%AB%87%E3%80%91%E3%83%A1%E3%83%BC%E3%83%AB%E8%A6%8B%E5%AE%88%E3%82%8AtAI%20%E5%B0%8E%E5%85%A5%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6&amp;body=%E3%83%A1%E3%83%BC%E3%83%AB%E8%A6%8B%E5%AE%88%E3%82%8AtAI%E3%81%AELP%E3%82%92%E8%A6%8B%E3%81%A6%E3%81%94%E9%80%A3%E7%B5%A1%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%0A%0A%E2%96%A0%E3%81%8A%E5%90%8D%E5%89%8D%EF%BC%9A%0A%E2%96%A0%E4%BC%9A%E7%A4%BE%E5%90%8D%EF%BC%88%E4%BB%BB%E6%84%8F%EF%BC%89%EF%BC%9A%0A%E2%96%A0%E3%81%8A%E4%BD%BF%E3%81%84%E3%81%AE%E3%83%A1%E3%83%BC%E3%83%AB%EF%BC%9AGmail%20%EF%BC%8F%20%E3%81%9D%E3%81%AE%E4%BB%96%EF%BC%88%E3%80%80%EF%BC%89%0A%E2%96%A0%E3%81%84%E3%81%BE%E5%9B%B0%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E3%81%93%E3%81%A8%E3%83%BB%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8%EF%BC%9A%0A%0A">無料相談する <small>メール1通・約1分</small></a>
+  </div>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "メール見守りtAI",
+    "description": "AIがGmailを朝夕チェックし、要返信メールの抽出と返信下書きの作成、今日・明日の予定報告まで行うメール自動化サービス。自動送信は行わず、送信は利用者が確認してから。",
+    "url": "https://mimamori-tai.gritch.net/",
+    "areaServed": "JP",
+    "offers": {
+      "@type": "Offer",
+      "price": "250000",
+      "priceCurrency": "JPY",
+      "description": "買い切り導入費。月額サービス利用料なし。"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "勝手にメールを送信してしまいませんか？",
+        "acceptedAnswer": { "@type": "Answer", "text": "送信しません。AIが作るのはGmailの下書きまでで、送信ボタンを押すのは必ず利用者本人です。内容の修正も削除も自由にできます。" }
+      },
+      {
+        "@type": "Question",
+        "name": "月額費用はかかりますか？",
+        "acceptedAnswer": { "@type": "Answer", "text": "導入費25万円の買い切りで、月額のサービス利用料はありません。要件ヒアリング・初期設定・動作確認まで導入費に含まれます。追加改修・複数アカウント対応・継続保守を希望する場合のみ別途見積りです。" }
+      },
+      {
+        "@type": "Question",
+        "name": "ITに詳しくなくても使えますか？",
+        "acceptedAnswer": { "@type": "Answer", "text": "使えます。設定・構築はすべて提供側で行い、利用者が日々使うのは普段どおりのGmailと、レポートが届くチャットだけです。" }
+      },
+      {
+        "@type": "Question",
+        "name": "Gmail以外のメールでも使えますか？",
+        "acceptedAnswer": { "@type": "Answer", "text": "現在はGmailとGoogleカレンダーを対象にしています。その他のメールサービスの場合も、まずは無料相談でご相談ください。" }
+      },
+      {
+        "@type": "Question",
+        "name": "セキュリティが心配です。",
+        "acceptedAnswer": { "@type": "Answer", "text": "どのアカウントのメールを見るか、どこに報告するかを事前に決めてから運用します。下書きは利用者のGmail内に保存され、自動送信は行いません。" }
+      },
+      {
+        "@type": "Question",
+        "name": "下書きの文体や署名は調整できますか？",
+        "acceptedAnswer": { "@type": "Answer", "text": "調整できます。敬語の度合い、定型の言い回し、署名などをヒアリング時に確認し、運用開始後の微調整にも対応します。" }
+      },
+      {
+        "@type": "Question",
+        "name": "導入までどのくらいかかりますか？",
+        "acceptedAnswer": { "@type": "Answer", "text": "要件により異なります。無料相談で現状を伺ったうえで、具体的なスケジュールを案内します。" }
+      },
+      {
+        "@type": "Question",
+        "name": "相談したら、必ず契約しないといけませんか？",
+        "acceptedAnswer": { "@type": "Answer", "text": "いいえ。現状のメール運用の整理だけで終わっても構いません。無理な売り込みはしません。" }
+      }
+    ]
+  }
+  </script>
+  <script>
+    document.body.classList.add('js');
+
+    // モバイルメニュー開閉
+    var menuButton = document.querySelector('.menu-icon');
+    menuButton.addEventListener('click', function () {
+      var open = document.body.classList.toggle('menu-open');
+      menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.querySelectorAll('.menu-panel a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        document.body.classList.remove('menu-open');
+        menuButton.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // スクロールで要素をふわっと表示
+    var revealTargets = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('on');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      revealTargets.forEach(function (el) { observer.observe(el); });
+    } else {
+      revealTargets.forEach(function (el) { el.classList.add('on'); });
+    }
+
+    // ヒーローを過ぎたらモバイル用の固定CTAを表示
+    var stickyCta = document.getElementById('sticky-cta');
+    var hero = document.querySelector('.hero');
+    if ('IntersectionObserver' in window) {
+      var heroWatcher = new IntersectionObserver(function (entries) {
+        stickyCta.classList.toggle('show', !entries[0].isIntersecting);
+      }, { threshold: 0 });
+      heroWatcher.observe(hero);
+    } else {
+      stickyCta.classList.add('show');
+    }
+  </script>
 </body>
 </html>
